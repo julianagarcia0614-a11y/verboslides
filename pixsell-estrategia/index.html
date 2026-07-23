@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PixSell — Estrategia de Lanzamiento | Verbo AI Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Source+Serif+4:ital,wght@0,400;0,600;1,400;1,600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F2EFE4; --panel:#FBF9F1; --ink:#121210; --line:#D9D3C2;
+    --green:#175248; --rust:#A6512F; --muted:#6d6a5e;
+    --good:#175248; --warn:#A6512F; --bad:#8C2B1E;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Source Serif 4',Georgia,serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+  a{color:var(--rust);text-decoration:none}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 24px 80px}
+  .mono{font-family:'Space Mono',monospace}
+  header.hero{background:var(--ink);color:#F2EFE4;padding:20px 0 0}
+  header.hero .bar{max-width:1060px;margin:0 auto;padding:0 24px 18px;display:flex;justify-content:space-between;align-items:center}
+  header.hero .logo{font-family:'Archivo',sans-serif;font-weight:900;font-size:20px;letter-spacing:.02em}
+  header.hero .logo small{display:block;font-family:'Space Mono',monospace;font-weight:400;font-size:9px;letter-spacing:.3em;color:#9a968a}
+  header.hero .cal{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.2em;color:#7fb5a8;border:1px solid #2e4a42;padding:8px 16px}
+  .heroBody{padding:64px 0 56px;border-bottom:1px solid var(--line)}
+  .kicker{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.25em;color:var(--rust);text-transform:uppercase}
+  .kicker::before{content:"—— ";color:var(--rust)}
+  h1{font-family:'Archivo',sans-serif;font-weight:900;font-size:44px;line-height:1.05;letter-spacing:-.02em;margin:18px 0 4px}
+  h1 em{font-family:'Source Serif 4',serif;font-style:italic;font-weight:600;color:var(--green);letter-spacing:0}
+  .lede{font-style:italic;color:#45433a;max-width:720px;margin-top:16px;font-size:17px}
+  nav.toc{position:sticky;top:0;background:rgba(242,239,228,.96);backdrop-filter:blur(6px);z-index:50;border-bottom:1px solid var(--line);padding:10px 0}
+  nav.toc .inner{max-width:1060px;margin:0 auto;padding:0 24px;display:flex;flex-wrap:wrap;gap:6px}
+  nav.toc a{font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.05em;color:var(--muted);padding:4px 10px;border:1px solid var(--line);white-space:nowrap;text-transform:uppercase}
+  nav.toc a:hover{color:var(--green);border-color:var(--green)}
+  section{margin:56px 0;scroll-margin-top:64px}
+  h2{font-family:'Archivo',sans-serif;font-weight:900;font-size:28px;letter-spacing:-.01em;margin-bottom:4px}
+  h2 .n{font-family:'Space Mono',monospace;font-size:13px;color:var(--rust);vertical-align:top;margin-right:10px;font-weight:700}
+  .sub{font-style:italic;color:var(--green);margin-bottom:18px;font-size:16.5px;max-width:820px}
+  h3{font-family:'Archivo',sans-serif;font-weight:700;font-size:16px;margin:26px 0 8px;text-transform:uppercase;letter-spacing:.04em}
+  p{margin:8px 0}
+  ul,ol{margin:8px 0 8px 22px}
+  li{margin:5px 0}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px;background:var(--panel);border:1px solid var(--line)}
+  th{font-family:'Space Mono',monospace;background:var(--ink);color:#F2EFE4;text-align:left;padding:9px 12px;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+  td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  .card{background:var(--panel);border:1px solid var(--line);padding:20px 22px;margin:14px 0}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media(max-width:760px){.grid3{grid-template-columns:1fr}}
+  .tag{font-family:'Space Mono',monospace;display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;letter-spacing:.05em;text-transform:uppercase}
+  .tag.good{background:#E2EAE4;color:var(--green)}
+  .tag.warn{background:#F0E2D6;color:var(--rust)}
+  .tag.bad{background:#EFD9D3;color:var(--bad)}
+  .callout{border-left:3px solid var(--green);background:var(--panel);padding:14px 18px;margin:16px 0;font-style:italic}
+  .callout.warn{border-color:var(--rust)}
+  .callout.bad{border-color:var(--bad)}
+  .callout b{font-style:normal}
+  .kpi{background:var(--panel);border:1px solid var(--line);padding:16px;text-align:center}
+  .kpi .v{font-family:'Archivo',sans-serif;font-weight:900;font-size:24px;color:var(--green)}
+  .kpi .l{font-family:'Space Mono',monospace;font-size:10.5px;color:var(--muted);margin-top:4px;letter-spacing:.03em}
+  .flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:14px 0}
+  .flow span{font-family:'Space Mono',monospace;background:var(--panel);border:1px solid var(--line);padding:6px 12px;font-size:11.5px}
+  .flow i{color:var(--rust);font-style:normal}
+  code{font-family:'Space Mono',monospace;background:#E8E4D5;padding:1px 6px;font-size:12.5px;color:var(--green)}
+  .script{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--rust);padding:14px 18px;margin:10px 0;font-size:14.5px}
+  .script b{font-family:'Space Mono',monospace;font-size:12px;color:var(--rust);text-transform:uppercase;letter-spacing:.05em}
+  .small{font-size:13px;color:var(--muted)}
+  footer{margin-top:60px;padding:24px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;font-style:italic;max-width:1060px;margin-left:auto;margin-right:auto}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="bar">
+    <div class="logo">VERBO<small>AI STUDIO</small></div>
+    <div class="cal">ESTRATEGIA →</div>
+  </div>
+</header>
+<nav class="toc"><div class="inner">
+  <a href="#s1">1·Viabilidad</a><a href="#s2">2·Medición</a><a href="#s3">3·Campañas</a><a href="#s4">4·Audiencias</a><a href="#s5">5·Ángulos</a><a href="#s6">6·Creativos</a><a href="#s7">7·Copy</a><a href="#s8">8·Funnel</a><a href="#s9">9·Automatización</a><a href="#s10">10·Retención</a><a href="#s11">11·KPIs</a><a href="#s12">12·Números</a><a href="#s13">13·90 días</a><a href="#s14">14·Preguntas</a>
+</div></nav>
+<div class="wrap">
+<div class="heroBody">
+  <div class="kicker">Verbo AI Studio · Bogotá, Colombia · Julio 2026</div>
+  <h1>PixSell no necesita más pauta.<br><em>Necesita saber si la pauta paga.</em></h1>
+  <p class="lede">Plan de lanzamiento con Meta Ads para Colombia. Precio: $39.900/mes o $399.000/año (Enterprise después). Presupuesto: USD $250 el primer mes, escalando solo si la retención lo justifica. La meta de los primeros 90 días no es ganar plata — es comprobar, con datos, si podemos conseguir clientes a un costo que el producto aguante. TRM de referencia: $3.600 COP/USD.</p>
+</div>
+
+<!-- ============ 1 ============ -->
+<section id="s1">
+  <h2><span class="n">01</span>¿Esto puede funcionar?</h2>
+  <p class="sub">Sí, como presupuesto para aprender. No, como presupuesto para ganar plata desde el mes 1. El primer mes casi seguro pierde dinero; lo que compra son datos.</p>
+
+  <div class="grid3">
+    <div class="kpi"><div class="v">USD $11,08</div><div class="l">precio mensual ($39.900 a TRM $3.600) · anual $399.000 = 2 meses gratis</div></div>
+    <div class="kpi"><div class="v">23 clientes</div><div class="l">activos cubren la pauta de $250 ($900.000 COP)</div></div>
+    <div class="kpi"><div class="v">~$38.200</div><div class="l">COP netos por cliente/mes tras comisión de MercadoPago (supuesta ~4%)</div></div>
+  </div>
+
+  <h3>Lo que juega a favor</h3>
+  <ul>
+    <li><b>Sigue siendo decisión rápida:</b> $39.900 se decide en un día, sin pedirle permiso a nadie — y ahora con margen real por cliente.</li>
+    <li><b>Vive en Telegram:</b> sin app que instalar, sin diseñador, sin espera. El problema se resuelve en el mismo chat, en minutos. Ese "vive donde ya trabajas" es un argumento de venta central, no un detalle técnico.</li>
+    <li><b>El trial vende solo:</b> el usuario ve SU foto transformada en segundos. No hay mejor demo.</li>
+    <li><b>Colombia es barata en Meta:</b> CPMs típicos de USD $1,5–3,5. Con $8,33/día alcanza para volumen real.</li>
+    <li><b>Ingreso recurrente:</b> cada cliente que se queda abarata la adquisición con el tiempo.</li>
+    <li><b>Los anuncios se hacen solos:</b> el producto genera sus propios antes/después.</li>
+  </ul>
+
+  <h3>Lo que juega en contra</h3>
+  <table>
+    <tr><th>Riesgo</th><th>Nivel</th><th>Por qué importa</th></tr>
+    <tr><td>Precio 2× más alto que la versión anterior del plan → conversión trial→pago más baja</td><td><span class="tag bad">Alto</span></td><td>A $39.900 el "sí" cuesta más. Si trial→pago cae debajo de ~3%, la cuenta no cierra ni con buen margen.</td></tr>
+    <tr><td>Cancelación alta, típica de suscripciones B2C</td><td><span class="tag bad">Alto</span></td><td>Si el cliente promedio dura menos de 2,5 meses, casi ningún costo de adquisición cierra. El anual mitiga esto.</td></tr>
+    <tr><td>El salto de la web a Telegram</td><td><span class="tag warn">Medio</span></td><td>Cada cambio de app pierde 30–60% de la gente. Es el punto más frágil.</td></tr>
+    <tr><td>Pocas compras por semana</td><td><span class="tag warn">Medio</span></td><td>Meta aprende con volumen. Sin él, hay que optimizar por eventos intermedios (sección 2).</td></tr>
+    <tr><td>Abuso del trial (cuentas nuevas para fotos gratis)</td><td><span class="tag warn">Medio</span></td><td>Gasto de IA sin ingresos.</td></tr>
+    <tr><td>Costo de IA por imagen aún sin confirmar</td><td><span class="tag warn">Medio</span></td><td>Si es alto, 50 fotos/mes se come el margen. Dato pendiente (sección 14).</td></tr>
+  </table>
+
+  <h3>¿Cuánto podemos pagar por un cliente?</h3>
+  <table>
+    <tr><th>Marco</th><th>Cuenta</th><th>Resultado</th></tr>
+    <tr><td>Recuperar la inversión en ≤2 meses</td><td>2 × $38.200 netos</td><td><b>CAC máximo ~$76.500 COP (~USD $21)</b></td></tr>
+    <tr><td>Regla LTV:CAC ≥ 3 (escenario base: cliente dura 2,9 meses, vale $114.000)</td><td>$114.000 / 3</td><td><b>~$38.000 COP (~USD $10,6)</b> — exigente; es el norte, no el arranque</td></tr>
+    <tr><td>Punto de equilibrio mensual</td><td>$900.000 de pauta / $39.900</td><td><b>23 suscriptores activos</b> — meta estructural, no del mes 1</td></tr>
+  </table>
+  <div class="callout warn"><b>Regla de trabajo:</b> mientras validamos, aceptamos hasta USD $25 por cliente <b>si</b> el 60%+ renueva el mes 2. Si renueva menos del 50%, el problema no es la pauta: es el producto o la oferta, y hay que arreglar eso antes de gastar más. El salto a $39.900 duplicó el margen y con él la tolerancia de CAC — esa es la gran ventaja del nuevo pricing.</div>
+
+  <h3>La retención manda</h3>
+  <p>A este precio, ningún cliente es rentable en su primera compra. El negocio vive de que se queden. Pasar de 50% a 70% de renovación casi <b>duplica</b> lo que vale cada cliente. Por eso las secciones 9 y 10 pesan tanto como la pauta.</p>
+
+  <h3>Condiciones para escalar (todas)</h3>
+  <ol>
+    <li>Trial → pago ≥ 5% durante 3+ semanas (al nuevo precio).</li>
+    <li>Renovación del mes 2 ≥ 60% en al menos una cohorte completa.</li>
+    <li>CAC ≤ USD $20 verificado con nuestros datos, no solo con los de Meta.</li>
+    <li>Dos o más anuncios ganadores reproducibles (no un golpe de suerte).</li>
+    <li>Costo de IA confirmado con margen ≥ 60% sobre la suscripción.</li>
+  </ol>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2">
+  <h2><span class="n">02</span>Medición: el puente que Meta no puede ver</h2>
+  <p class="sub">Meta no ve lo que pasa dentro de Telegram ni de MercadoPago. Si no construimos ese puente nosotros, el algoritmo optimiza hacia clics baratos, no hacia compradores. Esto va antes de encender la pauta.</p>
+
+  <h3>El flujo</h3>
+  <div class="flow">
+    <span>Meta Ads</span><i>→</i><span>Landing (Pixel + captura de datos)</span><i>→</i><span>t.me/PixSellBot?start=TOKEN</span><i>→</i><span>Bot: registro + trial</span><i>→</i><span>Pago MP (external_reference=TOKEN)</span><i>→</i><span>Webhook</span><i>→</i><span>Conversions API</span>
+  </div>
+  <div class="callout"><b>La pieza clave es el TOKEN:</b> la landing genera un ID único por visitante, lo guarda junto con sus datos de atribución y lo mete en el link de Telegram. El bot lo recibe en el primer <code>/start</code> y lo une al usuario. Ese mismo token viaja en el pago de MercadoPago. Así cada compra se conecta con el anuncio que la originó.</div>
+
+  <h3>Qué guardar</h3>
+  <table>
+    <tr><th>Dato</th><th>Dónde se captura</th><th>Para qué</th></tr>
+    <tr><td><code>fbclid</code></td><td>URL de llegada</td><td>Reconstruir <code>fbc</code> si falta la cookie</td></tr>
+    <tr><td><code>fbc</code> y <code>fbp</code> (cookies)</td><td>Pixel en la landing</td><td>Que Meta reconozca a la persona al recibir eventos del servidor</td></tr>
+    <tr><td>UTMs (poner el ID del anuncio en <code>utm_content</code>)</td><td>URL</td><td>Nuestro propio análisis por creativo, sin depender de Meta</td></tr>
+    <tr><td>TOKEN + <code>telegram_user_id</code></td><td>Landing → /start</td><td>La llave que une todo</td></tr>
+    <tr><td>Email / teléfono</td><td>Bot (opcional) y datos del pagador en MP</td><td>Mejor matching, remarketing, recuperación</td></tr>
+    <tr><td>ID de transacción, valor, moneda, fecha</td><td>Webhook de MercadoPago</td><td>Purchase con valor real; contabilidad</td></tr>
+    <tr><td>IP y user-agent del clic</td><td>Landing (servidor)</td><td>Parámetros de matching de la Conversions API</td></tr>
+  </table>
+  <p class="small">Basta una tabla en Postgres/SQLite: <code>atribucion(token, telegram_user_id, fbclid, fbc, fbp, utms, ip, ua, email, telefono, fecha)</code> + tabla de eventos. Datos personales siempre hasheados (SHA-256) antes de enviarse a Meta.</p>
+
+  <h3>Eventos hacia Meta (Pixel + CAPI, deduplicados por <code>event_id</code>)</h3>
+  <table>
+    <tr><th>Evento</th><th>Tipo</th><th>Cuándo se dispara</th></tr>
+    <tr><td>ViewContent</td><td><span class="tag good">Estándar</span></td><td>Carga de la landing (Pixel)</td></tr>
+    <tr><td>StartTelegram</td><td><span class="tag warn">Personalizado</span></td><td>Clic en "Abrir Telegram"</td></tr>
+    <tr><td>CompleteRegistration</td><td><span class="tag good">Estándar</span></td><td>/start completado (CAPI)</td></tr>
+    <tr><td>StartTrial</td><td><span class="tag good">Estándar</span></td><td>Envió su primera foto</td></tr>
+    <tr><td>FirstImageProcessed</td><td><span class="tag warn">Personalizado</span></td><td>Recibió su primer resultado — el momento "wow"</td></tr>
+    <tr><td>TrialCompleted</td><td><span class="tag warn">Personalizado</span></td><td>Usó las 3 fotos gratis</td></tr>
+    <tr><td>InitiateCheckout</td><td><span class="tag good">Estándar</span></td><td>Se generó el link de pago</td></tr>
+    <tr><td>Purchase / Subscribe</td><td><span class="tag good">Estándar</span></td><td>Webhook de MP, con <code>value</code> y <code>currency=COP</code>. Solo servidor</td></tr>
+    <tr><td>Renewal</td><td><span class="tag warn">Personalizado</span></td><td>Cobros recurrentes (para LTV y audiencias, no para optimizar)</td></tr>
+    <tr><td>CancelSubscription</td><td><span class="tag warn">Personalizado</span></td><td>Para exclusiones y análisis de cancelación</td></tr>
+  </table>
+
+  <h3>Por cuál evento optimizar (lo más importante de esta sección)</h3>
+  <p>Meta necesita ~50 eventos por semana para aprender. No habrá 50 compras semanales durante meses. Solución: optimizar por el evento más profundo que sí tenga volumen, y bajar de nivel a medida que crece:</p>
+  <table>
+    <tr><th>Etapa</th><th>Optimizar por</th><th>Cambiar cuando</th></tr>
+    <tr><td>Semanas 1–2</td><td><b>StartTrial</b></td><td>Si no llega a 30–50/semana, subir temporalmente a CompleteRegistration</td></tr>
+    <tr><td>Semanas 3–6</td><td><b>FirstImageProcessed</b> o TrialCompleted</td><td>Haya 30–50/semana estables</td></tr>
+    <tr><td>Mes 2–3+</td><td><b>InitiateCheckout</b> → <b>Purchase</b></td><td>Purchase solo con ≥25–30 compras/mes</td></tr>
+  </table>
+  <div class="callout bad"><b>Cuidado:</b> optimizar por clics "porque salen baratos" trae curiosos, no vendedores. Mejor pagar más por un trial real que menos por tráfico que nunca abre Telegram.</div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3">
+  <h2><span class="n">03</span>Estructura en Meta Ads</h2>
+  <p class="sub">Con $8,33/día, cada división del presupuesto alarga el aprendizaje. La estructura correcta bajo Andrómeda es la mínima: una campaña, un conjunto, y la variedad puesta en los anuncios.</p>
+
+  <h3>Fase A · Lanzamiento (semanas 1–4)</h3>
+  <table>
+    <tr><th>Elemento</th><th>Configuración</th><th>Por qué</th></tr>
+    <tr><td>Campañas</td><td><b>1</b>, objetivo Ventas</td><td>Toda la señal junta</td></tr>
+    <tr><td>Conjuntos</td><td><b>1</b></td><td>Dividir $8,33/día en dos duplica los días de aprendizaje</td></tr>
+    <tr><td>Presupuesto</td><td>Diario, $8–9 USD, a nivel campaña</td><td>Ritmo estable</td></tr>
+    <tr><td>Audiencia</td><td>Advantage+ con sugerencias (sección 4). Colombia, 22–55</td><td>Amplia + creativos específicos &gt; intereses apilados</td></tr>
+    <tr><td>Ubicaciones</td><td>Automáticas. Excluir Audience Network solo si trae &gt;20% del gasto con mala calidad</td><td>Corregir con evidencia, no por miedo</td></tr>
+    <tr><td>Puja</td><td>Volumen más alto, <b>sin</b> cost cap</td><td>Un tope con poco volumen ahoga la entrega</td></tr>
+    <tr><td>Atribución</td><td>7 días clic / 1 día vista</td><td>Estándar; ciclo de decisión corto</td></tr>
+    <tr><td>Optimización</td><td>StartTrial (CAPI)</td><td>Sección 2</td></tr>
+    <tr><td>Anuncios</td><td>4–6 activos: 2–3 videos, 2–3 estáticos, ángulos distintos</td><td>La variedad creativa ES la segmentación</td></tr>
+  </table>
+
+  <h3>Fase B · Optimización (mes 2)</h3>
+  <ul>
+    <li>Misma estructura. Pausar anuncios con costo por trial &gt;2× la mediana tras gastar ~USD $15 cada uno.</li>
+    <li>Subir el evento de optimización un nivel si hay volumen.</li>
+    <li>Reemplazar lo pausado con variaciones del ganador: nuevo hook, mismo cuerpo.</li>
+    <li>No tocar la audiencia sin evidencia fuerte; cada cambio reinicia el aprendizaje.</li>
+  </ul>
+
+  <h3>Fase C · Remarketing (solo con volumen)</h3>
+  <div class="callout warn">Activar cuando la audiencia de "probaron y no pagaron" pase de ~1.500–2.000 personas (mes 2–3). Antes, hacer retargeting a 200 personas con $1,5/día es ruido.</div>
+  <table>
+    <tr><th>Elemento</th><th>Configuración</th></tr>
+    <tr><td>Estructura</td><td>2ª campaña Ventas, 1 conjunto, USD $1,5–2/día (del mismo presupuesto)</td></tr>
+    <tr><td>Audiencia</td><td>StartTrial o TrialCompleted últimos 30 días, excluyendo compradores</td></tr>
+    <tr><td>Optimización</td><td>InitiateCheckout o Purchase</td></tr>
+    <tr><td>Mensaje</td><td>Directo a la objeción: "Tus 3 fotos gratis te esperan", testimonios, precio</td></tr>
+  </table>
+
+  <h3>Fase D · Escalamiento (si se cumplen las condiciones de la sección 1)</h3>
+  <ul>
+    <li>Subir presupuesto +20–30% cada 4–5 días. Nunca duplicar de golpe.</li>
+    <li>Mantener todo consolidado hasta ~USD $30–50/día. Solo ahí considerar una segunda campaña o un lookalike de compradores (necesita ≥100 compradores de semilla; mejor 300+).</li>
+    <li><b>Consolidar</b> siempre que dos conjuntos compitan por la misma gente. <b>Separar</b> solo cuando cada parte pueda generar ≥50 eventos/semana, o cuando el remarketing necesite otro mensaje.</li>
+  </ul>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4">
+  <h2><span class="n">04</span>Audiencias</h2>
+  <p class="sub">Un anuncio que muestra a una vendedora de Mercado Libre fotografiando zapatos "segmenta" mejor que cualquier casilla de intereses. Con presupuesto micro: amplio + creativo específico.</p>
+
+  <div class="callout"><b>Arranque recomendado:</b> Advantage+ Audience, Colombia, 22–55, con 2–3 intereses de ecommerce como <em>sugerencia</em> (no restricción). Meta parte de ahí y expande.</div>
+
+  <h3>Evaluación de cada segmentación propuesta</h3>
+  <table>
+    <tr><th>Segmentación</th><th>¿Existe en Meta?</th><th>Veredicto</th></tr>
+    <tr><td>Amplia (solo país + edad)</td><td><span class="tag good">Sí</span></td><td>Plan B válido si Advantage+ rinde mal</td></tr>
+    <tr><td>Advantage+ Audience</td><td><span class="tag good">Sí</span></td><td><b>Recomendada</b></td></tr>
+    <tr><td>Intereses de ecommerce</td><td><span class="tag good">Sí</span></td><td>Útiles como sugerencia</td></tr>
+    <tr><td>Administradores de páginas</td><td><span class="tag warn">Verificar</span></td><td>Meta ha ido retirando estos comportamientos. Si aún existe, es de las mejores señales</td></tr>
+    <tr><td>Emprendimiento / pequeña empresa</td><td><span class="tag good">Sí</span></td><td>Amplio pero razonable</td></tr>
+    <tr><td>Mercado Libre (interés)</td><td><span class="tag warn">Hipótesis</span></td><td>Mezcla compradores con vendedores — mayoría compradores. Escepticismo</td></tr>
+    <tr><td>Shopify (interés)</td><td><span class="tag good">Suele existir</span></td><td>Señal más "vendedor". Verificar tamaño en Colombia</td></tr>
+    <tr><td>Instagram para negocios</td><td><span class="tag warn">Hipótesis</span></td><td>No hay interés limpio de "vendo por Instagram". Débil</td></tr>
+    <tr><td>Canva</td><td><span class="tag good">Suele existir</span></td><td>Buen proxy: gente que ya crea contenido para su negocio</td></tr>
+    <tr><td>Fotografía de producto</td><td><span class="tag bad">Evitar</span></td><td>Riesgo de atraer fotógrafos: competencia, no clientes</td></tr>
+    <tr><td>WhatsApp Business / catálogos</td><td><span class="tag warn">Hipótesis</span></td><td>Verificar en Ads Manager; "catálogos digitales" improbable</td></tr>
+  </table>
+  <p class="small">Regla: interés que Ads Manager no muestre con &gt;500.000 personas en Colombia, se descarta. Los intereses solo entran si Advantage+ puro no da resultado tras 2–3 semanas — y se prueba un cambio a la vez.</p>
+
+  <h3>Exclusiones desde el día 1</h3>
+  <table>
+    <tr><th>Exclusión</th><th>Cómo</th></tr>
+    <tr><td>Compradores y suscriptores activos</td><td>Audiencia por evento Purchase/Subscribe (180 días) + lista de clientes hasheada, actualizada semanalmente</td></tr>
+    <tr><td>Trials activos</td><td>Audiencia por StartTrial (7 días): fuera del prospecting, dentro del remarketing</td></tr>
+    <tr><td>Equipo y pruebas</td><td>Lista con emails/teléfonos del equipo + filtrar sus IDs en el servidor para no mandar eventos de prueba al pixel</td></tr>
+    <tr><td>Cancelados recientes</td><td>Audiencia por CancelSubscription (30 días); luego sirve para win-back</td></tr>
+  </table>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5">
+  <h2><span class="n">05</span>Ángulos creativos</h2>
+  <p class="sub">Siete apuestas distintas sobre por qué compra el cliente. El mes 1 sirve para descubrir cuál resuena, no para adivinarla.</p>
+  <table>
+    <tr><th style="width:130px">Ángulo</th><th>Desarrollo</th></tr>
+    <tr><td><b>A1 · Costos</b></td><td>
+      <b>Insight:</b> "profesional = caro", así que lo aplaza para siempre.<br>
+      <b>Hook:</b> "Coticé una sesión de fotos: $400.000. Esto me costó $39.900."<br>
+      <b>Mensaje:</b> resultado comparable por la décima parte del costo, cuantas veces quieras.<br>
+      <b>Formato:</b> video 15–20s o carrusel. <b>Visual:</b> cotización real → foto del celular → resultado.<br>
+      <b>CTA:</b> "Prueba con 3 fotos gratis". <b>Objeción:</b> "se verá falso" → mostrar el resultado real, con zoom, sin retoques.
+    </td></tr>
+    <tr><td><b>A2 · Antes y después</b></td><td>
+      <b>Insight:</b> nada convence más rápido que ver la transformación.<br>
+      <b>Hook:</b> visual puro — foto oscura en la sala → foto de catálogo.<br>
+      <b>Formato:</b> video 10–15s con transición o estático 50/50. El caballo de batalla.<br>
+      <b>Visual:</b> 3–4 transformaciones seguidas, categorías distintas, ritmo rápido.<br>
+      <b>CTA:</b> "Envía tu foto y compruébalo gratis". <b>Objeción:</b> "con MI producto no funciona" → variedad de categorías + trial gratis.
+    </td></tr>
+    <tr><td><b>A3 · Percepción de valor</b></td><td>
+      <b>Insight:</b> "mi producto es bueno pero en fotos parece barato" — y sospecha que por eso no venden.<br>
+      <b>Hook:</b> "Tu producto no es malo. Tu foto sí."<br>
+      <b>Formato:</b> estático fuerte o video 20s. <b>Visual:</b> mismo producto publicado dos veces: "¿a cuál le comprarías?"<br>
+      <b>CTA:</b> "Mejora tus fotos — 3 gratis". <b>Objeción:</b> "me compran igual" → no prometemos ventas; comparación visual directa con la competencia.
+    </td></tr>
+    <tr><td><b>A4 · Rapidez</b></td><td>
+      <b>Insight:</b> el cuello de botella no es solo plata, es tiempo.<br>
+      <b>Hook:</b> "Foto tomada 10:41 p.m. en la cocina. Publicada 10:43 p.m."<br>
+      <b>Formato:</b> grabación de pantalla 15s en tiempo real.<br>
+      <b>CTA:</b> "Pruébalo ahora en Telegram". <b>Objeción:</b> "será complicado" → la demo es la prueba de que no.
+    </td></tr>
+    <tr><td><b>A5 · Facilidad</b></td><td>
+      <b>Insight:</b> ya intentó apps de edición y tutoriales, y se frustró.<br>
+      <b>Hook:</b> "No sé nada de fotografía. Cero. Y mis fotos se ven así."<br>
+      <b>Formato:</b> UGC selfie 20–30s mostrando su galería.<br>
+      <b>CTA:</b> "Envía tu primera foto gratis". <b>Objeción:</b> "otra app que aprender" → no es una app, es un chat.
+    </td></tr>
+    <tr><td><b>A6 · Volumen</b></td><td>
+      <b>Insight:</b> necesita contenido constante y siempre va atrasado.<br>
+      <b>Hook:</b> "50 fotos profesionales al mes. Menos de $800 por foto."<br>
+      <b>Formato:</b> carrusel/grid con un mes de contenido en los 4 estilos.<br>
+      <b>CTA:</b> "Empieza gratis". <b>Objeción:</b> "no necesito tantas" → no son 50: es una foto nueva cada vez que publicas.
+    </td></tr>
+    <tr><td><b>A7 · Riesgo cero</b></td><td>
+      <b>Insight:</b> escepticismo hacia la "IA mágica" y las suscripciones.<br>
+      <b>Hook:</b> "No me creas. Envía una foto y mira lo que te devuelve."<br>
+      <b>Formato:</b> estático o video 10s. Ideal para remarketing. <b>Visual:</b> chat real con las 3 pruebas.<br>
+      <b>CTA:</b> "Reclama tus 3 fotos gratis". <b>Objeción:</b> "después me cobran" → explícito: sin tarjeta, pagas solo si te suscribes.
+    </td></tr>
+  </table>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6">
+  <h2><span class="n">06</span>Creativos · Mes 1</h2>
+  <p class="sub">Los creativos son el motor principal de rendimiento. Y aquí la producción es barata: el producto genera sus propios materiales.</p>
+  <table>
+    <tr><th>Elemento</th><th>Mínimo</th><th>Nota</th></tr>
+    <tr><td>Videos</td><td><b>6</b> (4 al lanzar + 2 en semana 3)</td><td>10–30s. Subtítulos siempre. Hook en los primeros 2 segundos</td></tr>
+    <tr><td>Estáticos</td><td><b>4</b></td><td>2 antes/después, 1 comparación de precio, 1 riesgo cero. Una idea por pieza</td></tr>
+    <tr><td>Formatos</td><td>Cada pieza en <b>9:16</b> y <b>4:5</b></td><td>9:16 domina la entrega (Reels/Stories)</td></tr>
+    <tr><td>Demos reales</td><td>Obligatorias</td><td>Fotos reales del bot, sin embellecer por fuera. Lo que promete el anuncio = lo que entrega el producto</td></tr>
+    <tr><td>Grabaciones de pantalla</td><td>2 videos</td><td>El flujo real en Telegram genera confianza</td></tr>
+    <tr><td>UGC</td><td>1–2 piezas</td><td>Equipo o vendedores amigos usándolo de verdad. Usuarios reales, no actores con testimonios inventados</td></tr>
+    <tr><td>Testimonios</td><td>Cuando existan</td><td>Solo reales y verificables. Mientras tanto, el testimonio es el antes/después</td></tr>
+    <tr><td>Variaciones de hook</td><td>2–3 por ganador</td><td>Cambiar solo los primeros 3 segundos, mantener el resto</td></tr>
+  </table>
+
+  <h3>Guiones</h3>
+  <div class="script"><b>G1 · 10–15s · Antes y después</b><br>
+  [0–2s] Foto mal iluminada sobre una cama: "Así se veía mi producto…"<br>
+  [2–5s] Dedo envía la foto en Telegram. Sonido de mensaje.<br>
+  [5–9s] Resultado: fondo limpio, luz de estudio. "…así se ve ahora."<br>
+  [9–13s] Dos antes/después más, cortes rápidos.<br>
+  [13–15s] "3 fotos gratis. Link en el anuncio."</div>
+  <div class="script"><b>G2 · 20–30s · Emprendedora cuenta su problema</b><br>
+  [0–3s] Selfie en su local: "Yo vendo bolsos por Instagram, y mis fotos me daban pena."<br>
+  [3–8s] "Coticé fotógrafo: $350.000 por una sesión de 15 fotos."<br>
+  [8–15s] "Una amiga me pasó este bot. Le mandas la foto…" (muestra pantalla) "…y te devuelve esto."<br>
+  [15–22s] "Ya volví a subir todo mi catálogo. Se ve otra cosa."<br>
+  [22–27s] "Puedes probar con 3 fotos sin pagar nada. Link abajo."</div>
+  <div class="script"><b>G3 · 15–20s · Demo del producto</b><br>
+  [0–2s] "Mira lo que hace este bot con la foto de tu celular."<br>
+  [2–8s] Pantalla real: envía foto de unas zapatillas, elige estilo "Premium".<br>
+  [8–13s] Llega el resultado + 2 ángulos extra. Zoom al detalle.<br>
+  [13–18s] "Lista para Mercado Libre, Shopify o WhatsApp. Las primeras 3, gratis."</div>
+  <div class="script"><b>G4 · 15–20s · Comparación de costos</b><br>
+  [0–3s] Cotización real anonimizada: "Sesión: $400.000". Texto: "Esto me cotizaron."<br>
+  [3–8s] "Esto pagué." → pantalla del bot: "$39.900/mes · hasta 50 fotos".<br>
+  [8–14s] Cuatro resultados en estilos distintos.<br>
+  [14–18s] "Menos de $800 por foto. Prueba gratis con 3."</div>
+  <div class="script"><b>G5 · 10s · Riesgo cero (remarketing)</b><br>
+  [0–2s] "¿No crees que funcione con tu producto?"<br>
+  [2–7s] Cuatro antes/después rápidos, categorías distintas.<br>
+  [7–10s] "Envía tu foto. 3 pruebas gratis, sin tarjeta."</div>
+  <div class="script"><b>G6 · 20–25s · Percepción de valor</b><br>
+  [0–3s] Dos publicaciones de Mercado Libre lado a lado, mismo producto: "¿A cuál le comprarías?"<br>
+  [3–10s] Zoom izquierda: foto casera, sombra dura. Zoom derecha: foto PixSell.<br>
+  [10–17s] "Mismo producto. Misma vendedora. La única diferencia es la foto."<br>
+  [17–23s] "Tu producto merece verse como lo que es. 3 fotos gratis en Telegram."</div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7">
+  <h2><span class="n">07</span>Copy publicitario</h2>
+  <p class="sub">Español colombiano, directo y cercano. Regla dura: prometemos lo que controlamos — la foto, el precio, la velocidad. Nunca "vende el doble" ni "ventas garantizadas".</p>
+
+  <h3>Copys cortos</h3>
+  <ul>
+    <li>Fotos de producto profesionales desde tu celular. $39.900/mes. Las primeras 3 son gratis. 📸</li>
+    <li>Tu producto es bueno. Que la foto no diga lo contrario. Prueba gratis en Telegram.</li>
+    <li>Un fotógrafo cobra $400.000 por sesión. PixSell cuesta $39.900 al mes. Compruébalo con 3 fotos gratis.</li>
+    <li>Envías la foto por Telegram → recibes una foto de catálogo. Así de simple.</li>
+    <li>Un asistente de fotos que vive en tu Telegram. Sin apps, sin diseñador, sin espera.</li>
+    <li>Hasta 50 fotos profesionales al mes por menos de lo que cuesta UNA foto de estudio.</li>
+  </ul>
+
+  <h3>Copy largo</h3>
+  <div class="script">Si vendes por Instagram, Mercado Libre o WhatsApp, ya lo sabes: la foto es lo primero (y a veces lo único) que ve tu cliente.<br><br>
+  El problema: una sesión profesional cuesta entre $200.000 y $1.000.000. Y necesitas fotos nuevas cada vez que llega producto.<br><br>
+  PixSell funciona distinto: le envías la foto de tu celular a un bot de Telegram, eliges el estilo (clásico, lifestyle, premium o vibrante) y en segundos recibes una imagen con luz y fondo profesional, lista para publicar. Incluso te genera varios ángulos desde una sola foto.<br><br>
+  Cuesta $39.900 al mes con hasta 50 fotos (o $399.000 al año — te ahorras 2 meses). Pero no me creas: las primeras 3 son gratis, sin tarjeta. Envía la tuya y decide viendo TU resultado.<br><br>
+  👉 Toca el botón y pruébalo.</div>
+
+  <h3>Headlines</h3>
+  <ul>
+    <li>Fotos de catálogo desde tu celular</li>
+    <li>3 fotos profesionales gratis</li>
+    <li>Tu tienda merece mejores fotos</li>
+    <li>$39.900/mes. Hasta 50 fotos.</li>
+    <li>Tu estudio fotográfico vive en Telegram</li>
+    <li>De foto casera a foto de catálogo</li>
+    <li>Sin fotógrafo. Sin estudio. Sin apps.</li>
+  </ul>
+
+  <h3>Descripciones y CTAs</h3>
+  <p><b>Descripciones:</b> "Bot de Telegram para vendedores online. Prueba gratis." · "Listas para Mercado Libre, Shopify, Instagram y WhatsApp." · "Sin tarjeta. Decide después de ver tu resultado."<br>
+  <b>Botones:</b> Más información (recomendado en frío) · Registrarte · Enviar mensaje. Evitar "Comprar".</p>
+
+  <h3>Por vertical</h3>
+  <table>
+    <tr><th>Vertical</th><th>Copy corto</th><th>Headline</th></tr>
+    <tr><td>Moda</td><td>Esa blusa se ve mejor en persona que en tu foto, ¿cierto? Arreglémoslo. 3 fotos gratis.</td><td>Fotos de moda nivel catálogo</td></tr>
+    <tr><td>Accesorios</td><td>Los detalles venden. Fotos nítidas, fondo limpio, luz de estudio — desde tu celular.</td><td>Que se vea cada detalle</td></tr>
+    <tr><td>Belleza</td><td>Tus productos de belleza, con fotos dignas de vitrina. Envía una y mira el resultado gratis.</td><td>Fotos dignas de vitrina</td></tr>
+    <tr><td>Alimentos empacados</td><td>La gente come con los ojos — también cuando compra empacado. Fotos apetitosas en segundos.</td><td>Fotos que abren el apetito</td></tr>
+    <tr><td>Hogar</td><td>Muestra tus productos en ambientes que enamoran, sin montar un set en tu sala. 3 gratis.</td><td>Ambientes que enamoran</td></tr>
+  </table>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="s8">
+  <h2><span class="n">08</span>Funnel: del anuncio a la retención</h2>
+  <div class="flow">
+    <span>Anuncio</span><i>→</i><span>Landing</span><i>→</i><span>Telegram</span><i>→</i><span>Onboarding</span><i>→</i><span>3 fotos gratis</span><i>→</i><span>Oferta</span><i>→</i><span>Pago</span><i>→</i><span>Activación</span><i>→</i><span>Retención</span>
+  </div>
+  <table>
+    <tr><th>Etapa</th><th>Qué debe pasar</th><th>Fricción a eliminar</th></tr>
+    <tr><td><b>Landing</b></td><td>Una sola pantalla: promesa, 2–3 antes/después grandes, precio visible, un solo botón ("Probar gratis en Telegram"). Carga &lt;2s, móvil primero. Captura los datos de atribución antes de redirigir</td><td>Sin menú, sin blog, sin segundo botón. No pedir email: la conversión es abrir Telegram</td></tr>
+    <tr><td><b>Primer mensaje del bot</b></td><td>Inmediato: "👋 Envíame una foto de tu producto y te la devuelvo con calidad profesional. Tienes 3 gratis." + un ejemplo</td><td>No abrir con formulario. La primera acción es enviar una foto, no responder preguntas</td></tr>
+    <tr><td><b>Onboarding</b></td><td>Máximo 2 preguntas (tipo de producto, canal de venta), idealmente DESPUÉS de la primera foto procesada</td><td>Cada pregunta antes del primer resultado cuesta usuarios</td></tr>
+    <tr><td><b>Estilos</b></td><td>Botones con los 4 estilos + miniatura de cada uno. Si no elige en 30s, procesar en "clásico" y ofrecer cambiar</td><td>Parálisis de elección; el default la evita</td></tr>
+    <tr><td><b>3 fotos gratis</b></td><td>Contador visible ("Te quedan 2"). Tras cada resultado, sugerir el siguiente paso</td><td>Que no sepa cuántas le quedan ni qué sigue</td></tr>
+    <tr><td><b>Momento del precio</b></td><td>El precio nunca es secreto, pero la oferta activa llega al agotar la 3ª foto, junto a su galería: "Esto hiciste con 3. Con la suscripción tienes 50 al mes"</td><td>Paywall antes del primer resultado. El valor se demuestra antes de pedirse</td></tr>
+    <tr><td><b>Pago</b></td><td>Botón directo al checkout de MP con la suscripción precargada. Confirmación automática en el bot vía webhook</td><td>Pasos manuales ("envía el comprobante") matan la conversión</td></tr>
+    <tr><td><b>Post-pago</b></td><td>Invitar a procesar la siguiente foto YA + tip de su categoría</td><td>El silencio. Quien no procesa fotos en la semana 1 cancela en el mes 2</td></tr>
+  </table>
+  <p class="small">Recuperación: quien probó y no pagó recibe 3 mensajes en 7 días (su galería + la oferta). Checkout abandonado: recordatorio a las 3h y 24h con link directo. Detalle completo en la sección 9.</p>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="s9">
+  <h2><span class="n">09</span>Automatizaciones</h2>
+  <p class="sub">Máximo 3 toques por secuencia, siempre con algo útil, siempre con opción de silenciar. Un bot insistente en Telegram se bloquea con un tap — y perdemos el canal para siempre.</p>
+  <table>
+    <tr><th>Situación</th><th>Secuencia</th></tr>
+    <tr><td><b>Entró y no envió ninguna foto</b></td><td><b>+1h:</b> "¿Tienes tu producto a la mano? Tómale una foto y envíamela — la primera sorprende 😉" · <b>+24h:</b> antes/después de su categoría + "tus 3 gratis siguen disponibles" · <b>+72h:</b> último toque y silencio</td></tr>
+    <tr><td><b>Procesó 1 imagen</b></td><td><b>Ya:</b> "¿La quieres en otro estilo u otro ángulo? Te quedan 2 gratis" · <b>+24h si no volvió:</b> "Tu foto quedó lista para publicar. ¿Subimos otra?"</td></tr>
+    <tr><td><b>Usó las 3 gratis</b></td><td><b>Ya:</b> galería con sus 3 resultados + oferta y botón de pago · <b>+24h:</b> objeción principal ("menos de $800 por foto; cancela cuando quieras") ·<b>+72h:</b> último recordatorio, sin descuentos de pánico</td></tr>
+    <tr><td><b>Inició pago y no terminó</b></td><td><b>+3h:</b> "No alcanzaste a completar el pago — aquí está tu link 👇" · <b>+24h:</b> "¿Tuviste algún problema? Respóndeme y te ayudo" (detecta fallas reales de MP)</td></tr>
+    <tr><td><b>Compró</b></td><td><b>Ya:</b> confirmación + "envía tu siguiente foto" · <b>Día 3:</b> tip de uso · <b>Día 7:</b> "Llevas X fotos esta semana"</td></tr>
+    <tr><td><b>Suscrito, 10 días sin usar</b></td><td><b>Día 10:</b> "Te quedan X fotos este mes, ¿publicas algo esta semana?" · <b>Día 20:</b> idea concreta de contenido. El uso del mes previo predice la renovación</td></tr>
+    <tr><td><b>Pago falló</b></td><td><b>Ya:</b> "Tu pago no se procesó (a veces pasa con el banco). Reintenta aquí 👇" · <b>+48h:</b> segundo intento + fecha límite · <b>+5 días:</b> "Hoy se pausa tu plan; tu galería queda guardada, reactivas cuando quieras"</td></tr>
+    <tr><td><b>Canceló</b></td><td><b>Ya:</b> encuesta de 1 tap (¿precio / resultados / ya no vendo / otro?) · <b>+30 días:</b> win-back con novedad concreta. Nada más</td></tr>
+  </table>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="s10">
+  <h2><span class="n">10</span>Retención</h2>
+  <p class="sub">Retener un cliente vale más que conseguir uno nuevo. La lógica de todo: que PixSell entre a la rutina semanal de publicar. Quien lo usa cada semana, no cancela.</p>
+  <table>
+    <tr><th>Objetivo</th><th>Acciones</th></tr>
+    <tr><td><b>Activación</b></td><td>Primera foto procesada en &lt;10 min desde /start (la métrica estrella). Preguntas después del primer resultado, no antes.</td></tr>
+    <tr><td><b>Uso semanal</b></td><td>Recordatorios de publicación ligados a su canal (máx. 1/semana, desactivables) + calendario mensual simple por categoría con fechas colombianas: Amor y Amistad, Día de la Madre, Navidad, Hot Sale de Mercado Libre.</td></tr>
+    <tr><td><b>Renovación</b></td><td>Aviso 3 días antes del cobro <b>con el resumen de valor</b>: "Este mes creaste 23 fotos — con fotógrafo te habrían costado ~$300.000". El cobro pasa de sorpresa a reafirmación.</td></tr>
+    <tr><td><b>Más fotos procesadas</b></td><td>Sugerir ángulos extra tras cada foto; retos suaves ("catálogo completo en una tarde"); recordar el saldo a mitad de mes.</td></tr>
+    <tr><td><b>Valor percibido</b></td><td>Nuevo estilo cada 4–6 semanas (suscriptores primero) · consejos de ecommerce quincenales de 3 líneas · resumen mensual con ahorro estimado.</td></tr>
+    <tr><td><b>Recomendaciones</b></td><td>Referidos: "Regala 3 fotos gratis a otro emprendedor; si se suscribe, ambos reciben +10 fotos". Costo casi nulo, adquisición gratis, y el que refiere se queda más.</td></tr>
+    <tr><td><b>Plan anual</b></td><td>$399.000/año: paga 10 meses, recibe 12. Ofrecerlo en la renovación del mes 2–3 (cuando ya hay confianza), no en la primera compra. Cada anual elimina 12 meses de riesgo de churn y adelanta caja. Meta razonable: 15–25% de los suscriptores activos.</td></tr>
+    <tr><td><b>Enterprise (después)</b></td><td>Marcas, agencias y vendedores de alto volumen: más fotos, estilos de marca propios, varios usuarios. Explorar en mes 3+ solo con el B2C estable — es otro ciclo de venta y otro soporte. Señal para priorizarlo: usuarios que agotan las 50 fotos repetidamente.</td></tr>
+    <tr><td><b>Recuperar cancelados</b></td><td>Win-back a 30 días con novedad concreta. Si canceló por precio: plan reducido (ej. 20 fotos por $12.900) antes que descuentos generales.</td></tr>
+  </table>
+</section>
+
+<!-- ============ 11 ============ -->
+<section id="s11">
+  <h2><span class="n">11</span>KPIs</h2>
+  <p class="sub">Rangos de arranque razonables para Colombia. A las 2–3 semanas se reemplazan por nuestros propios datos — y desde ahí, la única referencia válida es nuestra serie histórica.</p>
+  <table>
+    <tr><th>Etapa</th><th>KPI</th><th>Referencia</th><th>Alarma</th></tr>
+    <tr><td rowspan="5"><b>Publicidad</b></td><td>CPM</td><td>USD $1,5–3,5</td><td>&gt;$5 sostenido</td></tr>
+    <tr><td>CTR</td><td>1–2%</td><td>&lt;0,8% → creativo débil</td></tr>
+    <tr><td>CPC</td><td>USD $0,08–0,25</td><td>&gt;$0,40</td></tr>
+    <tr><td>Landing Page View / clic</td><td>&gt;75%</td><td>&lt;60% → landing lenta</td></tr>
+    <tr><td>Costo por inicio de Telegram</td><td>USD $0,25–0,70</td><td>&gt;$1,00</td></tr>
+    <tr><td rowspan="4"><b>Activación</b></td><td>% que inicia el bot</td><td>30–50%</td><td>&lt;25% → promesa y landing desalineadas</td></tr>
+    <tr><td>% que procesa la 1ª imagen</td><td>45–60%</td><td>&lt;35% → fricción en el bot</td></tr>
+    <tr><td>Costo por primera imagen</td><td>USD $0,6–1,5</td><td>&gt;$2,50</td></tr>
+    <tr><td>% que completa las 3 pruebas</td><td>40–55%</td><td>&lt;30% → el resultado no convence</td></tr>
+    <tr><td rowspan="5"><b>Monetización</b></td><td>Inicio de checkout</td><td>15–30% de trials completos</td><td>&lt;10%</td></tr>
+    <tr><td>Trial → pago</td><td>4–8% (al precio de $39.900)</td><td>&lt;3% → revisar oferta/precio/calidad</td></tr>
+    <tr><td>CAC</td><td>≤USD $20–25 en validación</td><td>&gt;$35 sostenido</td></tr>
+    <tr><td>ROAS mes 1</td><td>0,3–1,0 (se espera &lt;1)</td><td>el mes 1 no se juzga por ROAS</td></tr>
+    <tr><td>MRR</td><td>Crecimiento neto positivo</td><td>MRR plano con pauta activa</td></tr>
+    <tr><td rowspan="6"><b>Retención</b></td><td>Renovación mes 2</td><td>55–70%</td><td>&lt;50% → pausar escalado</td></tr>
+    <tr><td>Churn mensual</td><td>30–45% al inicio</td><td>&gt;50%</td></tr>
+    <tr><td>Vida promedio</td><td>2,5–4 meses</td><td>&lt;2</td></tr>
+    <tr><td>LTV</td><td>$100.000–160.000 COP</td><td>&lt;$80.000</td></tr>
+    <tr><td>% de suscriptores en plan anual</td><td>15–25% (desde mes 2–3)</td><td>&lt;10% con oferta activa</td></tr>
+    <tr><td>LTV:CAC</td><td>≥3 para escalar</td><td>&lt;1 → detener pauta</td></tr>
+    <tr><td>Payback</td><td>≤2–3 meses</td><td>&gt;4 meses</td></tr>
+  </table>
+  <div class="callout"><b>Cadencia:</b> revisión ligera 2 veces/semana (gasto, costo por trial, anuncios) · revisión profunda semanal (funnel completo desde nuestra tabla de atribución, no solo Ads Manager) · corte mensual de cohortes.</div>
+</section>
+
+<!-- ============ 12 ============ -->
+<section id="s12">
+  <h2><span class="n">12</span>Los números: escenarios y comparativa</h2>
+  <p class="sub">Modelo transparente, TRM $3.600. Fórmulas: Impresiones = (presupuesto/CPM)×1.000 · Clics = Impresiones×CTR · Inicios TG = Clics×tasa landing→TG · Trials = por conversión en cadena · Compras = Trials×conversión a pago · CAC = presupuesto/Compras. Acumulado a 3 meses: cohortes iguales cada mes + retención compuesta.</p>
+
+  <h3>Escenarios · $39.900/mes y USD $250 de pauta</h3>
+  <p class="small">Supuesto clave: al precio de $39.900, la conversión trial→pago baja frente a un precio menor. Usamos 3,5% / 5,5% / 8% — el dato real sale de probarlo.</p>
+  <table>
+    <tr><th>Variable</th><th>Conservador</th><th>Base</th><th>Optimista</th></tr>
+    <tr><td>CPM (USD)</td><td>$3,00</td><td>$2,20</td><td>$1,80</td></tr>
+    <tr><td>Impresiones</td><td>83.300</td><td>113.600</td><td>138.900</td></tr>
+    <tr><td>CTR</td><td>1,0%</td><td>1,5%</td><td>2,0%</td></tr>
+    <tr><td>Clics · CPC</td><td>833 · $0,30</td><td>1.705 · $0,15</td><td>2.778 · $0,09</td></tr>
+    <tr><td>Landing → Telegram</td><td>30% → 250</td><td>40% → 682</td><td>48% → 1.333</td></tr>
+    <tr><td>Procesan 1ª imagen</td><td>45% → 112</td><td>55% → 375</td><td>60% → 800</td></tr>
+    <tr><td>Trials completados</td><td>40% → 45</td><td>50% → 188</td><td>55% → 440</td></tr>
+    <tr><td>Trial → pago</td><td>3,5%</td><td>5,5%</td><td>8%</td></tr>
+    <tr><td><b>Compras mes 1</b></td><td><b>~2</b></td><td><b>~10</b></td><td><b>~35</b></td></tr>
+    <tr><td><b>CAC</b></td><td>~USD $159 / $571.000</td><td>~USD $24 / $87.300</td><td>~USD $7,1 / $25.600</td></tr>
+    <tr><td>Ingresos mes 1 (COP)</td><td>$62.800</td><td>$411.500</td><td>$1.404.500</td></tr>
+    <tr><td>Retención supuesta</td><td>50%</td><td>65%</td><td>75%</td></tr>
+    <tr><td>Activos fin de mes 3</td><td>~3</td><td>~21</td><td>~81</td></tr>
+    <tr><td>Ingresos acumulados 3 meses</td><td>~$267.000</td><td>~$1.943.000</td><td>~$7.110.000</td></tr>
+    <tr><td>Pauta 3 meses (fija en $250)</td><td colspan="3" style="text-align:center">$2.700.000 COP (USD $750)</td></tr>
+    <tr><td>Recuperación a 3 meses</td><td><span class="tag bad">10%</span></td><td><span class="tag warn">72%</span></td><td><span class="tag good">263%</span></td></tr>
+    <tr><td>LTV · LTV:CAC</td><td>$79.800 · 0,14</td><td>$114.000 · 1,31</td><td>$159.600 · 6,2</td></tr>
+    <tr><td>Punto de equilibrio</td><td colspan="3" style="text-align:center">23 suscriptores activos cubren la pauta de $250. Base lo alcanzaría ~mes 4; Optimista en el mes 1–2; Conservador nunca</td></tr>
+  </table>
+
+  <h3>Rampa de presupuesto atada a retención</h3>
+  <p>El presupuesto no sube por calendario: sube solo si la cohorte anterior renovó ≥60% y el CAC se mantiene ≤USD $25. Si eso se cumple, la rampa razonable es +30% mensual:</p>
+  <table>
+    <tr><th>Mes</th><th>Condición</th><th>Pauta</th><th>Nuevos clientes (base)</th><th>Activos fin de mes</th><th>Ingresos del mes</th></tr>
+    <tr><td>1</td><td>Arranque</td><td>USD $250</td><td>~10</td><td>~10</td><td>~$411.000</td></tr>
+    <tr><td>2</td><td>Renovación m1 ≥60% y CAC ≤$25</td><td>USD $325</td><td>~13</td><td>~20</td><td>~$803.000</td></tr>
+    <tr><td>3</td><td>Se sostienen ambas</td><td>USD $400</td><td>~17</td><td>~30</td><td>~$1.180.000</td></tr>
+    <tr><td colspan="2"><b>Total 3 meses</b></td><td><b>USD $975 ($3.510.000)</b></td><td>~40</td><td>—</td><td><b>~$2.394.000 (rec. 68%)</b></td></tr>
+  </table>
+  <p class="small">Si las condiciones no se cumplen, el presupuesto se congela en $250 (o baja) y el esfuerzo se mueve al funnel — subir pauta sobre un funnel que no retiene solo acelera la pérdida.</p>
+
+  <h3>Efecto del plan anual</h3>
+  <p>Si el 20% de los compradores del escenario base eligiera el anual ($399.000), la caja del mes 1 pasa de ~$411.000 a <b>~$1.152.000 COP</b> — casi cubre la pauta del trimestre por adelantado. Por eso el anual importa más por caja y compromiso que por descuento. Recomendación: ofrecerlo en la renovación (mes 2), no en la primera compra, para no agrandar la decisión inicial.</p>
+
+  <div class="callout good"><b>Tres lecturas:</b> (1) El nuevo precio <b>hace viable la economía</b>: en el escenario base, LTV:CAC pasa de ~0,95 (precio anterior) a ~1,31, y el punto de equilibrio baja a 23 clientes. Aún no es el 3,0 que exige escalar fuerte, pero por primera vez la curva apunta bien. (2) <b>Todo depende de la conversión trial→pago:</b> debajo de 3% ningún presupuesto salva la cuenta; arriba de 5,5% el negocio se paga solo hacia el mes 4. Es LA métrica del trimestre. (3) La rampa de presupuesto es un <b>premio a la retención, no un plan fijo</b>: cada aumento se gana con datos del mes anterior.</div>
+</section>
+
+<!-- ============ 13 ============ -->
+<section id="s13">
+  <h2><span class="n">13</span>Plan de 90 días</h2>
+  <div class="grid3">
+    <div class="card"><h3 style="margin-top:0">Mes 1 · Validación</h3>
+      <ul class="small" style="color:var(--ink)">
+        <li><b>Semana 0:</b> tracking completo probado con compras de prueba; landing lista; 8–10 creativos; exclusiones configuradas</li>
+        <li>Encender la campaña 1×1 optimizando StartTrial</li>
+        <li>No tocar nada los primeros 7 días salvo errores técnicos</li>
+        <li>Semanas 2–3: pausar creativos débiles; anotar cada fricción reportada</li>
+        <li>Meta: funnel medido de punta a punta + primeras compras</li>
+      </ul>
+    </div>
+    <div class="card"><h3 style="margin-top:0">Mes 2 · Optimización</h3>
+      <ul class="small" style="color:var(--ink)">
+        <li>Matar anuncios débiles; 4–6 variaciones de los ganadores (cambiar hooks)</li>
+        <li>Atacar la mayor fuga del funnel detectada en el mes 1</li>
+        <li>Subir el evento de optimización un nivel</li>
+        <li>Remarketing solo si la audiencia pasa de ~1.500 personas</li>
+        <li>Primera lectura de retención: ¿cuántos del mes 1 renovaron?</li>
+      </ul>
+    </div>
+    <div class="card"><h3 style="margin-top:0">Mes 3 · Consolidación</h3>
+      <ul class="small" style="color:var(--ink)">
+        <li>Escalar ganadores (+20–30% de presupuesto si los criterios lo permiten)</li>
+        <li>Audiencia de compradores; lookalike solo con ≥100 compradores (probablemente aún no)</li>
+        <li>Ofrecer el plan anual ($399.000) a suscriptores con 2+ meses</li>
+        <li>Primer LTV real con cohortes de 2 meses</li>
+        <li>Definir alcance de la oferta Enterprise si hay usuarios agotando las 50 fotos</li>
+        <li>Decisión formal: escalar, sostener o replantear</li>
+      </ul>
+    </div>
+  </div>
+  <h3>Criterios de decisión (fin del mes 3)</h3>
+  <table>
+    <tr><th>Decisión</th><th>Criterio</th></tr>
+    <tr><td><span class="tag good">Aumentar presupuesto</span></td><td>CAC ≤ USD $20 verificado + renovación mes 2 ≥ 60% + 2 o más creativos ganadores → seguir la rampa +30% mensual ($325 → $400 → $500)</td></tr>
+    <tr><td><span class="tag good">Continuar</span></td><td>CAC USD $20–28 con renovación ≥ 55% y mejora clara mes a mes</td></tr>
+    <tr><td><span class="tag warn">Cambiar la oferta</span></td><td>Muchos trials completos pero trial→pago &lt;3%: el resultado gusta, la oferta no cierra → revisar precio de entrada, plan reducido o garantía</td></tr>
+    <tr><td><span class="tag warn">Mejorar el producto</span></td><td>&lt;30% completa el trial o feedback recurrente de calidad → pausar pauta, arreglar, relanzar</td></tr>
+    <tr><td><span class="tag bad">Pausar</span></td><td>CAC &gt;USD $35 tras 3 meses de iteración, o renovación mes 2 &lt;45%. Seguir gastando ahí no es persistencia: es negación</td></tr>
+  </table>
+</section>
+
+<!-- ============ 14 ============ -->
+<section id="s14">
+  <h2><span class="n">14</span>Preguntas pendientes</h2>
+  <p class="sub">La estrategia opera con supuestos mientras se responden. Las marcadas con ★ pueden invalidar partes del plan.</p>
+  <table>
+    <tr><th>Área</th><th>Preguntas</th></tr>
+    <tr><td><b>Producto</b></td><td>★ ¿Costo real de IA por imagen? ¿Tiempo de procesamiento? ¿Tasa de resultados malos que exigen reintento? ¿Funciona igual en todas las categorías?</td></tr>
+    <tr><td><b>Pricing</b></td><td>★ ¿La conversión trial→pago sostiene ≥4% a $39.900? ¿El anual se ofrece en la primera compra o en la renovación? (recomendado: renovación). ¿Qué pasa al agotar las 50 fotos: upsell o tope? ¿Qué incluye Enterprise, a qué precio y desde cuándo?</td></tr>
+    <tr><td><b>Trial</b></td><td>★ ¿Cómo prevenimos abuso con múltiples cuentas? ¿El trial es inmediato o pide registro? ¿Los ángulos extra consumen fotos del trial?</td></tr>
+    <tr><td><b>Telegram</b></td><td>★ ¿El bot ya soporta <code>?start=TOKEN</code>? ¿Qué % del público objetivo tiene Telegram? (WhatsApp domina en Colombia — riesgo real, medirlo desde el día 1). ¿Plan B por WhatsApp Business API?</td></tr>
+    <tr><td><b>MercadoPago</b></td><td>★ ¿Suscripciones de MP (preapproval) o cobros manuales? ¿Soporta <code>external_reference</code> en ese flujo? ¿Tasa de fallo de cobros recurrentes? ¿Comisión exacta con IVA?</td></tr>
+    <tr><td><b>Tracking</b></td><td>¿Quién implementa y mantiene CAPI + webhook? ¿Dominio verificado en Business Manager? ¿Calidad de matching alcanzable sin email al inicio?</td></tr>
+    <tr><td><b>Meta</b></td><td>¿Cuenta publicitaria con historial o nueva? (las nuevas tienen riesgo de bloqueos tempranos). ¿Business Manager verificado? ¿Pago en USD o COP?</td></tr>
+    <tr><td><b>Creativos</b></td><td>¿Quién graba los UGC? ¿Hay 3–5 vendedores reales dispuestos a salir? ¿Consentimiento para usar fotos de clientes en pauta?</td></tr>
+    <tr><td><b>Retención</b></td><td>¿Podemos medir cohortes desde el día 1? ¿Qué llega antes: nuevos estilos o calendario de contenido?</td></tr>
+    <tr><td><b>Soporte</b></td><td>¿Quién responde dudas en el bot y en qué horario? ¿Política de reembolso definida antes de la primera venta?</td></tr>
+    <tr><td><b>Operación</b></td><td>¿Horas/semana del equipo para pauta + creativos + soporte? ¿La infraestructura aguanta un pico viral? ¿Límites del proveedor de IA?</td></tr>
+  </table>
+  <div class="callout good"><b>Siguiente paso:</b> resolver las 6 preguntas ★, montar la semana 0 de tracking y encender la campaña a $39.900 con USD $250. Todo lo demás se ajusta con datos reales — para eso son los primeros USD $250.</div>
+</section>
+
+
+</div>
+<footer>Verbo AI Studio — Estrategia PixSell. Documento de trabajo. Las proyecciones son escenarios con supuestos explícitos, no garantías. TRM de referencia: $3.600 COP/USD.</footer>
+</body>
+</html>
